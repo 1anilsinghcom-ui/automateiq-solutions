@@ -358,7 +358,10 @@
 
 /* Official AutomateIQ mark and colours */
 .brand { gap: 9px; letter-spacing: -.055em; white-space: nowrap; }
-.brand-logo { display: inline-block; flex: 0 0 76px; width: 76px; height: 36px; background: url('/brand/aiq-official-lockup.png') -57px -1px / 190px 63px no-repeat; }
+.brand-logo { position: relative; display: inline-block; flex: 0 0 76px; width: 76px; height: 36px; overflow: hidden; background: url('/brand/aiq-official-lockup.png') -57px -1px / 190px 63px no-repeat; transform-origin: center; animation: logo-tilt 3s ease-in-out infinite; }
+.brand-logo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.12) 38%, rgba(255,255,255,.95) 49%, rgba(207,255,238,.55) 55%, transparent 73%); mask: url('/brand/aiq-official-lockup.png') -57px -1px / 190px 63px no-repeat; transform: translateX(-150%) skewX(-14deg); animation: logo-shine 3s ease-in-out infinite; }
+@keyframes logo-shine { 0%, 19% { transform: translateX(-150%) skewX(-14deg); opacity: 0; } 23% { opacity: 1; } 55% { transform: translateX(150%) skewX(-14deg); opacity: 1; } 60%, 100% { transform: translateX(150%) skewX(-14deg); opacity: 0; } }
+@keyframes logo-tilt { 0%, 16%, 65%, 100% { transform: perspective(280px) rotateY(0deg); } 39% { transform: perspective(280px) rotateY(-9deg); } 55% { transform: perspective(280px) rotateY(3deg); } }
 .site-header { background: rgba(6, 19, 35, .68); backdrop-filter: blur(14px); }
 .hero { background: radial-gradient(circle at 15% 74%, rgba(13,110,253,.12), transparent 35%), radial-gradient(circle at 86% 23%, rgba(34,197,94,.1), transparent 32%), #061323; }
 .hero::after { background: radial-gradient(ellipse 38% 46% at 50% 51%, rgba(6,19,35,.78), rgba(6,19,35,.33) 72%, transparent); }
@@ -441,6 +444,7 @@
 @media (max-width: 650px) {
   .mobile-nav { top: 64px; }
   .brand-logo { flex-basis: 60px; width: 60px; height: 30px; background-size: 150px 50px; background-position: -45px -1px; }
+  .brand-logo::after { mask-size: 150px 50px; mask-position: -45px -1px; }
   .brand { font-size: 16px; }
   .hero::after { background: radial-gradient(ellipse 78% 45% at 50% 52%, rgba(6,19,35,.86), rgba(6,19,35,.3) 76%, transparent); }
   .about-founder-note { margin-top: 0; }
@@ -491,4 +495,8 @@
   .app-preview-screen { width: 44%; }
   .whatsapp-float, .whatsapp-float:hover, .whatsapp-float:focus-visible { width: 54px; height: 54px; padding: 0; justify-content: center; }
   .whatsapp-float .whatsapp-label, .whatsapp-float .whatsapp-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo, .brand-logo::after { animation: none; }
+  .brand-logo::after { display: none; }
 }
