@@ -562,6 +562,7 @@ MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
 .service-marquee-header { margin: 0 20px 30px; font-size: 35px; line-height: 1.2; font-weight: 800; letter-spacing: -.045em; text-align: center; }
 .service-marquee { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); }
 .service-marquee-inner { display: flex; width: max-content; animation: service-marquee-scroll 35s linear infinite; }
+.service-marquee:hover .service-marquee-inner { animation-play-state: paused; }
 .service-marquee-group { display: flex; flex: 0 0 auto; }
 .service-marquee-group span { margin: 0 1.5rem; padding: 4px 16px 4px 12px; white-space: nowrap; border-radius: 6px; background: #000; color: #fff; font-size: 1.2rem; }
 @keyframes service-marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
