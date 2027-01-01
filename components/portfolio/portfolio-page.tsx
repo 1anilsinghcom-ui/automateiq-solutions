@@ -29,6 +29,38 @@ const technologyGroups = [
 
 const whatsappUrl = `https://wa.me/918787018961?text=${encodeURIComponent('Hi Anil, I would like to discuss a project with AutomateIQ.')}`
 
+const marqueeOfferings = [
+  '🌐 Business websites',
+  '🛒 Online stores',
+  '📱 Android & iOS apps',
+  '🤖 AI agents & chatbots',
+  '💬 WhatsApp automation',
+  '📨 Instagram DM automation',
+  '📊 CRM & dashboards',
+  '📅 Booking systems',
+  '🔌 API integrations',
+  '🎨 UI/UX design',
+  '⚙️ Custom business software',
+]
+
+/*
+From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/slimy-rattlesnake-42
+MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+*/
+function ServiceMarquee() {
+  return <section className="service-marquee-section" aria-labelledby="service-marquee-heading">
+    <p className="eyebrow">PRACTICAL DIGITAL SOLUTIONS</p>
+    <h2 className="service-marquee-header" id="service-marquee-heading">What can we build for you?</h2>
+    <div className="service-marquee">
+      <div className="service-marquee-inner">
+        {[0, 1].map((copy) => <div className="service-marquee-group" role={copy === 0 ? 'list' : undefined} aria-hidden={copy === 1 ? true : undefined} key={copy}>
+          {marqueeOfferings.map((offering) => <span role={copy === 0 ? 'listitem' : undefined} key={offering}>{offering}</span>)}
+        </div>)}
+      </div>
+    </div>
+  </section>
+}
+
 /*
 From Uiverse.io by rubyreapergaming - https://uiverse.io/rubyreapergaming/breezy-rattlesnake-66
 MIT License, Copyright (c) StealthWorm (thierry), rubyreapergaming
@@ -147,6 +179,8 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
         <div className="intro-copy"><h2>Good technology should feel <span>effortless.</span></h2><p>We partner with ambitious teams to turn complex ideas into clear, useful digital products—from the first sketch to the last mile.</p><button className="text-link" onClick={() => setProfileOpen(true)}>Meet Anil Singh <ArrowUpRight size={15} /></button></div>
         <div className="intro-index"><span>01</span><span>Studio note</span></div>
       </section>
+
+      <ServiceMarquee />
 
       <section className="work-section section-wrap" id="work">
         <div className="section-heading"><div><p className="eyebrow">A FEW THINGS WE’VE MADE</p><h2>Selected work<span className="blue-period">.</span></h2></div><p className="section-aside">Thoughtful products.<br />Made for the real world.</p></div>
