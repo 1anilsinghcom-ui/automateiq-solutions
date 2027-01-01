@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import '@fontsource/orbitron/700.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -509,3 +510,45 @@ MIT License, Copyright (c) alexruix (Alex Ruiz)
   .brand-logo, .brand-logo::after { animation: none; }
   .brand-logo::after { display: none; }
 }
+
+/*
+From Uiverse.io by Gaurav-WebDev - https://uiverse.io/Gaurav-WebDev/happy-monkey-54
+MIT License, Copyright (c) kamehame-ha, kamehame-ha (kameHame HA), Gaurav-WebDev (Gaurav Sharma)
+*/
+.uiverse-work-card { --uiverse-card-color: #f43f5e; position: relative; z-index: 0; border: 3px solid var(--uiverse-card-color); background-color: var(--uiverse-card-color); box-shadow: 0 0 10px rgba(0, 0, 0, .2); transition: transform 400ms, box-shadow 400ms, background-color 400ms, border-color 400ms, filter 400ms; }
+.uiverse-work-card-red { --uiverse-card-color: #f43f5e; }
+.uiverse-work-card-blue { --uiverse-card-color: #3b82f6; }
+.uiverse-work-card-green { --uiverse-card-color: #22c55e; }
+.uiverse-work-card .featured-project-copy { background: #0b2039; transition: background-color 400ms; }
+@media (hover: hover) {
+  .uiverse-work-cards:hover > .uiverse-work-card:not(:hover) { filter: blur(10px); transform: scale(.9); box-shadow: 0 0 5px rgba(0, 0, 0, .2); }
+  .uiverse-work-card:hover { z-index: 2; transform: scale(1.1); box-shadow: 0 0 20px rgba(0, 0, 0, .4); background-color: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .38); }
+  .uiverse-work-card:hover .featured-project-copy { background: #16334c; }
+}
+.uiverse-work-card:focus-within { z-index: 2; outline: 2px solid #80e7a9; outline-offset: 3px; }
+
+/*
+From Uiverse.io by rubyreapergaming - https://uiverse.io/rubyreapergaming/breezy-rattlesnake-66
+MIT License, Copyright (c) StealthWorm (thierry), rubyreapergaming
+*/
+.uiverse-star-button { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: center; width: 13rem; height: 3rem; overflow: hidden; border: double 4px transparent; border-radius: 5rem; background-image: linear-gradient(#161a25, #161a25), linear-gradient(137.48deg, #f5434f 10%, #631e29 45%, #000 67%, #161a25 87%); background-origin: border-box; background-clip: content-box, border-box; background-size: 300% 300%; backdrop-filter: blur(1rem); transition: transform .5s; animation: uiverse-gradient-301 5s ease infinite; font-family: 'Orbitron', sans-serif; text-decoration: none; }
+.uiverse-star-button strong { position: relative; z-index: 2; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 3px; color: #fff; text-shadow: 0 0 4px #fff; white-space: nowrap; }
+.uiverse-star-container { position: absolute; z-index: 0; inset: 0; overflow: hidden; border-radius: 5rem; backdrop-filter: blur(1rem); transition: background-color .5s; }
+.uiverse-stars { position: relative; display: block; width: 200rem; height: 200rem; background: transparent; }
+.uiverse-stars::after, .uiverse-stars::before { content: ''; position: absolute; background-image: radial-gradient(#fff 1px, transparent 1%); background-size: 50px 50px; }
+.uiverse-stars::after { top: -10rem; left: -100rem; width: 100%; height: 100%; animation: uiverse-star-rotate 90s linear infinite; }
+.uiverse-stars::before { top: 0; left: -50%; width: 170%; height: 500%; opacity: .5; animation: uiverse-star-drift 60s linear infinite; }
+.uiverse-star-glow { position: absolute; z-index: 1; display: flex; width: 12rem; pointer-events: none; }
+.uiverse-star-circle { position: absolute; width: 30px; height: 30px; border-radius: 50%; filter: blur(2rem); }
+.uiverse-star-circle:nth-child(1) { background: rgba(245, 67, 79, .636); animation: uiverse-orbit 8s linear infinite; }
+.uiverse-star-circle:nth-child(2) { background: rgba(99, 30, 41, .704); animation: uiverse-orbit 10s linear infinite; }
+.uiverse-star-button:hover .uiverse-star-container { background-color: #161a25; }
+.uiverse-star-button:hover { transform: scale(1.1); }
+.uiverse-star-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.uiverse-star-button:active { border: double 4px #631e29; background-origin: border-box; background-clip: content-box, border-box; animation: none; }
+.uiverse-star-button:active .uiverse-star-circle { background: #631e29; }
+@keyframes uiverse-orbit { from { transform: rotate(0deg) translateX(100px) rotate(0deg); } to { transform: rotate(360deg) translateX(100px) rotate(-360deg); } }
+@keyframes uiverse-star-drift { from { transform: translateY(0); } to { transform: translateY(-135rem); } }
+@keyframes uiverse-star-rotate { from { transform: rotate(360deg); } to { transform: rotate(0); } }
+@keyframes uiverse-gradient-301 { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@media (max-width: 650px) { .uiverse-star-button { width: min(13rem, calc(50vw - 25px)); } .uiverse-star-button strong { font-size: 9px; letter-spacing: 1.5px; } }

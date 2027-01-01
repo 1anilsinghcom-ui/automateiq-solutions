@@ -29,9 +29,25 @@ const technologyGroups = [
 
 const whatsappUrl = `https://wa.me/918787018961?text=${encodeURIComponent('Hi Anil, I would like to discuss a project with AutomateIQ.')}`
 
+/*
+From Uiverse.io by rubyreapergaming - https://uiverse.io/rubyreapergaming/breezy-rattlesnake-66
+MIT License, Copyright (c) StealthWorm (thierry), rubyreapergaming
+*/
+function StarButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a className="uiverse-star-button" href={href}>
+    <strong>{children}</strong>
+    <span className="uiverse-star-container" aria-hidden="true"><span className="uiverse-stars" /></span>
+    <span className="uiverse-star-glow" aria-hidden="true"><span className="uiverse-star-circle" /><span className="uiverse-star-circle" /></span>
+  </a>
+}
+
+/*
+From Uiverse.io by Gaurav-WebDev - https://uiverse.io/Gaurav-WebDev/happy-monkey-54
+MIT License, Copyright (c) kamehame-ha, kamehame-ha (kameHame HA), Gaurav-WebDev (Gaurav Sharma)
+*/
 function FeaturedWork() {
-  return <div className="featured-work">
-    <article className="featured-project">
+  return <div className="featured-work uiverse-work-cards">
+    <article className="featured-project uiverse-work-card uiverse-work-card-red">
       <div className="featured-visual sevasetoo-visual">
         <a className="site-preview-frame" href="https://sevasetoo.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the live Sevasetoo website">
           <Image src="/brand/sevasetoo-home-preview.webp" alt="Preview of the live Sevasetoo homepage with its service search and city selector" fill sizes="(max-width: 760px) 82vw, 370px" />
@@ -40,7 +56,7 @@ function FeaturedWork() {
       </div>
       <div className="featured-project-copy"><p className="eyebrow">HOME SERVICES · LIVE WEBSITE</p><h3>Sevasetoo</h3><p>A bilingual home-services website for Delhi NCR. Visitors can find a service by name or location and send a request without signing in.</p><div className="featured-tags"><span>Service discovery</span><span>English + Hindi</span><span>Request flow</span></div><div className="featured-links"><a href="https://sevasetoo.com/" target="_blank" rel="noopener noreferrer">Visit live site <ArrowUpRight size={16} /></a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7535386410707509248/" target="_blank" rel="noopener noreferrer">Project post <ArrowUpRight size={16} /></a></div></div>
     </article>
-    <article className="featured-project">
+    <article className="featured-project uiverse-work-card uiverse-work-card-blue">
       <div className="featured-visual palace-visual">
         <a className="site-preview-frame" href="https://the-white-stone-palace.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open The White Stone Palace website">
           <Image src="/brand/white-stone-palace-preview.png" alt="Preview of The White Stone Palace homepage with hotel branding and enquiry options" fill sizes="(max-width: 760px) 82vw, 370px" />
@@ -49,7 +65,7 @@ function FeaturedWork() {
       </div>
       <div className="featured-project-copy"><p className="eyebrow">HOSPITALITY · LIVE PREVIEW</p><h3>The White Stone Palace</h3><p>A hotel website for Naini, Prayagraj, with room details, banquet information, a gallery and direct stay enquiries.</p><div className="featured-tags"><span>Rooms & banquet</span><span>Gallery</span><span>Direct enquiries</span></div><div className="featured-links"><a href="https://the-white-stone-palace.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <ArrowUpRight size={16} /></a></div></div>
     </article>
-    <article className="featured-project">
+    <article className="featured-project uiverse-work-card uiverse-work-card-green">
       <div className="featured-visual aktu-visual">
         <a className="site-preview-frame" href="https://aktu-hub-uoz5.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the AKTUHub website">
           <Image src="/brand/aktu-hub-preview.png" alt="Preview of the AKTUHub homepage showing academic tools and enrollment processing" fill sizes="(max-width: 760px) 82vw, 370px" />
@@ -58,7 +74,7 @@ function FeaturedWork() {
       </div>
       <div className="featured-project-copy"><p className="eyebrow">EDUCATION · LIVE WEB APP</p><h3>AKTUHub</h3><p>A browser-based toolkit for AKTU students and faculty, with enrollment document processing and practical academic utilities.</p><div className="featured-tags"><span>Enrollment docs</span><span>PDF tools</span><span>Student & faculty</span></div><div className="featured-links"><a href="https://aktu-hub-uoz5.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <ArrowUpRight size={16} /></a></div></div>
     </article>
-    <article className="featured-project featured-project-app">
+    <article className="featured-project featured-project-app uiverse-work-card uiverse-work-card-red">
       <div className="featured-visual health-visual">
         <div className="app-preview-stack">
           <div className="app-preview-screen app-preview-screen--left"><Image src="/brand/health-mitra-wellness.jpg" alt="Health Mitra diet and wellness screen" fill sizes="150px" /></div>
@@ -69,7 +85,7 @@ function FeaturedWork() {
       </div>
       <div className="featured-project-copy"><p className="eyebrow">HEALTHCARE · IN DEVELOPMENT</p><h3>Health Mitra</h3><p>A cross-platform health companion with tracking, medicine reminders and nearby care search, designed for English and Hindi users.</p><div className="featured-tags"><span>React Native</span><span>Expo</span><span>English + Hindi</span></div><div className="featured-links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7535702787926507521/" target="_blank" rel="noopener noreferrer">View project post <ArrowUpRight size={16} /></a></div><small>App has not launched. Screens show demo data.</small></div>
     </article>
-    <article className="featured-project featured-project-app">
+    <article className="featured-project featured-project-app uiverse-work-card uiverse-work-card-blue">
       <div className="featured-visual exam-visual">
         <div className="app-preview-stack">
           <div className="app-preview-screen app-preview-screen--left"><Image src="/brand/examcomrade-tests.png" alt="ExamComrade mock tests screen" fill sizes="150px" /></div>
@@ -121,7 +137,7 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
           <p className="eyebrow hero-eyebrow">AUTOMATEIQ SOLUTIONS <span>®</span></p>
           <h1>Build. Automate.<br /><span className="hero-highlight">Grow faster.</span></h1>
           <p className="hero-description">Websites, mobile apps, AI automations and custom business tools—built to save time and help your business grow.</p>
-          <div className="hero-buttons"><a className="button button-light" href="#services">What we build <ArrowDown size={16} /></a><a className="button button-outline" href="#contact">Start a project <ArrowUpRight size={15} /></a></div>
+          <div className="hero-buttons"><StarButton href="#services">What we build</StarButton><StarButton href="#contact">Start a project</StarButton></div>
         </div>
         <div className="hero-bottom"><span>Move your cursor to amplify the waves</span><a href="#intro">Scroll to explore <ArrowDown size={14} /></a><span>01 / 05</span></div>
       </section>
