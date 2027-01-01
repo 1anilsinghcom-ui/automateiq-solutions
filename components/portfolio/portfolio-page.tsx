@@ -83,6 +83,19 @@ function FeaturedWork() {
   </div>
 }
 
+/*
+From Uiverse.io by alexruix - https://uiverse.io/alexruix/heavy-elephant-39
+MIT License, Copyright (c) alexruix (Alex Ruiz)
+*/
+function FounderPhotoCard() {
+  return <div className="about-photo founder-magic-card">
+    <div className="about-photo-inner founder-magic-card-inner">
+      <Image src="/brand/anil-singh-portrait.png" alt="Anil Singh, founder of AutomateIQ Solutions" fill sizes="(max-width: 650px) 88vw, 42vw" />
+      <div className="about-photo-caption"><span>FOUNDER / DEVELOPER</span><strong>Anil Singh</strong></div>
+    </div>
+  </div>
+}
+
 export function PortfolioPage({ projects }: { projects: Project[] }) {
   const [profileOpen, setProfileOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -129,7 +142,7 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
 
       <section className="tech-section section-wrap"><div className="tech-intro"><p className="eyebrow">THE RIGHT TOOLS, FOR THE RIGHT REASONS</p><h2>Technology in<br />service of <span>people.</span></h2><p>We choose the stack around the problem—not the other way around.</p></div><div className="tech-groups">{technologyGroups.map((group) => <div className="tech-group" key={group.label}><span className="eyebrow">{group.label}</span><div>{group.items.map((item) => <span className="tech-chip" key={item}>{item}</span>)}</div></div>)}</div></section>
 
-      <section className="about-section" id="about"><div className="section-wrap about-inner"><div className="about-photo"><Image src="/brand/anil-singh-portrait.png" alt="Anil Singh, founder of AutomateIQ Solutions" fill sizes="(max-width: 650px) 88vw, 42vw" /><div className="about-photo-caption"><span>FOUNDER / DEVELOPER</span><strong>Anil Singh</strong></div></div><div className="about-right"><p className="eyebrow">THE PERSON BEHIND AUTOMATEIQ</p><h2>Hi, I’m <span>Anil.</span></h2><p className="about-lead">I build useful digital products for people and businesses.</p><p className="about-founder-note">I’m the founder of AutomateIQ Solutions, a software developer and an Assistant Professor (CSE). I work with startups, local businesses and institutions to turn ideas into websites, mobile apps and AI-powered workflows that make everyday work easier.</p><p className="about-founder-note about-founder-note-second">From shaping the first screen to building the system behind it, I care about clear design, dependable technology and products that can grow with the people using them.</p><div className="about-focus"><span>Web & mobile products</span><span>AI automation</span><span>Business systems</span></div><div className="about-actions"><button className="text-link about-founder" onClick={() => setProfileOpen(true)}>More about me <ArrowUpRight size={15} /></button><a className="text-link about-founder" href="https://www.linkedin.com/in/anil-singh-228855160/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a></div></div></div></section>
+      <section className="about-section" id="about"><div className="section-wrap about-inner"><FounderPhotoCard /><div className="about-right"><p className="eyebrow">THE PERSON BEHIND AUTOMATEIQ</p><h2>Hi, I’m <span>Anil.</span></h2><p className="about-lead">I build useful digital products for people and businesses.</p><p className="about-founder-note">I’m the founder of AutomateIQ Solutions, a software developer and an Assistant Professor (CSE). I work with startups, local businesses and institutions to turn ideas into websites, mobile apps and AI-powered workflows that make everyday work easier.</p><p className="about-founder-note about-founder-note-second">From shaping the first screen to building the system behind it, I care about clear design, dependable technology and products that can grow with the people using them.</p><div className="about-focus"><span>Web & mobile products</span><span>AI automation</span><span>Business systems</span></div><div className="about-actions"><button className="text-link about-founder" onClick={() => setProfileOpen(true)}>More about me <ArrowUpRight size={15} /></button><a className="text-link about-founder" href="https://www.linkedin.com/in/anil-singh-228855160/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a></div></div></div></section>
 
       <section className="process-section section-wrap" id="approach"><div className="section-heading"><div><p className="eyebrow">CLEAR FROM DAY ONE</p><h2>A good process<br />makes good work<span className="blue-period">.</span></h2></div><p className="section-aside">No mystery. Just thoughtful<br />steps and open collaboration.</p></div><div className="process-steps">{['Discover', 'Plan', 'Design', 'Build', 'Launch & support'].map((step, index) => <div className="process-step" key={step}><span>0{index + 1}</span><h3>{step}</h3>{index < 4 && <ArrowRight size={16} />}</div>)}</div></section>
 

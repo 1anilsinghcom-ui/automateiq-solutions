@@ -461,9 +461,18 @@
 /* Founder story and project screen previews */
 .about-section { background: radial-gradient(circle at 84% 22%, rgba(34,197,94,.08), transparent 35%), #07182d; }
 .about-inner { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(38px, 7vw, 110px); align-items: center; }
-.about-photo { position: relative; height: clamp(450px, 46vw, 590px); overflow: hidden; border: 1px solid rgba(122,215,177,.32); border-radius: 22px; background: #123455; box-shadow: 0 30px 70px rgba(0,0,0,.22); }
-.about-photo > img { object-fit: cover; object-position: center 24%; }
-.about-photo::after { content: ''; position: absolute; inset: 40% 0 0; pointer-events: none; background: linear-gradient(transparent, rgba(3,18,34,.78)); }
+/*
+From Uiverse.io by alexruix - https://uiverse.io/alexruix/heavy-elephant-39
+MIT License, Copyright (c) alexruix (Alex Ruiz)
+*/
+.founder-magic-card { --founder-card-gradient: linear-gradient(to left, #f7ba2b 0%, #ea5358 100%); position: relative; z-index: 1; height: clamp(450px, 46vw, 590px); padding: 5px; overflow: visible; border: 0; border-radius: 1rem; background: #f7ba2b; background: var(--founder-card-gradient); }
+.founder-magic-card::after { position: absolute; content: ''; top: 12%; left: 0; right: 0; z-index: 0; height: 100%; width: 100%; transform: scale(.8); filter: blur(25px); background: #f7ba2b; background: var(--founder-card-gradient); transition: opacity .5s; }
+.founder-magic-card:hover::after { opacity: 0; }
+.founder-magic-card-inner { position: relative; z-index: 1; width: 100%; height: 100%; overflow: hidden; border-radius: .7rem; background: #181818; color: #181818; display: flex; justify-content: center; align-items: center; }
+.founder-magic-card-inner > img { object-fit: cover; object-position: center 24%; }
+.founder-magic-card-inner::after { content: ''; position: absolute; inset: 40% 0 0; pointer-events: none; background: linear-gradient(transparent, rgba(3,18,34,.78)); }
+.founder-magic-card .about-photo-caption strong { transition: color 1s; }
+.founder-magic-card:hover .about-photo-caption strong { color: #f7ba2b; }
 .about-photo-caption { position: absolute; z-index: 1; left: 28px; right: 28px; bottom: 24px; display: flex; flex-direction: column; color: white; }
 .about-photo-caption span { font: 11px var(--font-mono); letter-spacing: .13em; color: #9bffd0; }
 .about-photo-caption strong { margin-top: 5px; font-size: clamp(34px, 4vw, 52px); font-weight: 600; line-height: 1; letter-spacing: -.065em; }
