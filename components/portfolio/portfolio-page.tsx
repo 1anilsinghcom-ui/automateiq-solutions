@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react'
 import { WaveField } from './wave-field'
@@ -148,6 +148,34 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
   const [profileOpen, setProfileOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const links = [['Work', '#work'], ['Services', '#services'], ['Approach', '#approach'], ['About', '#about']]
+
+  useEffect(() => {
+    const mobile = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const targets = document.querySelectorAll<HTMLElement>('.uiverse-work-card, .founder-magic-card, .project-card, .service-row')
+    let observer: IntersectionObserver | null = null
+
+    const updateMotion = () => {
+      observer?.disconnect()
+      targets.forEach((target) => target.classList.remove('mobile-motion-active'))
+      if (!mobile.matches || reducedMotion.matches) return
+
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('mobile-motion-active', entry.isIntersecting))
+      }, { rootMargin: '-20% 0px -20% 0px' })
+      targets.forEach((target) => observer?.observe(target))
+    }
+
+    updateMotion()
+    mobile.addEventListener('change', updateMotion)
+    reducedMotion.addEventListener('change', updateMotion)
+    return () => {
+      mobile.removeEventListener('change', updateMotion)
+      reducedMotion.removeEventListener('change', updateMotion)
+      observer?.disconnect()
+      targets.forEach((target) => target.classList.remove('mobile-motion-active'))
+    }
+  }, [])
 
   return (
     <main className="portfolio-shell">
