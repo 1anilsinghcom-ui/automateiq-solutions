@@ -75,7 +75,6 @@
 .profile-link { background: transparent; border: 0; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 .nav-cta { display: flex; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid rgba(255,255,255,.32); border-radius: 5px; font-size: 13px; transition: background .2s, color .2s; }
 .nav-cta:hover { background: var(--white); color: var(--ink); }
-.mobile-menu, .mobile-nav { display: none; }
 .hero { min-height: 760px; height: min(920px, 100svh); max-height: 1000px; position: relative; overflow: hidden; background: var(--ink); color: var(--white); display: flex; align-items: center; padding: 100px 10% 80px; }
 .wave-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; }
 .hero::after { content: ''; pointer-events: none; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 51%, transparent 20%, rgba(11,13,16,.16) 58%, rgba(11,13,16,.55) 100%); }
@@ -234,9 +233,6 @@
   .site-header { height: 64px; }
   .brand { font-size: 17px; }
   .desktop-nav, .profile-link, .nav-cta { display: none; }
-  .mobile-menu { display: grid; place-items: center; width: 40px; height: 40px; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.28); border-radius: 50%; }
-  .mobile-nav { display: flex; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: var(--ink); padding: 10px 6% 22px; border-bottom: 1px solid rgba(255,255,255,.18); }
-  .mobile-nav a, .mobile-nav button { min-height: 48px; display: flex; justify-content: space-between; align-items: center; border: 0; border-bottom: 1px solid rgba(255,255,255,.12); background: none; color: var(--white); text-align: left; }
   .hero { height: 790px; min-height: min(790px, 100svh); padding: 100px 7% 66px; align-items: center; }
   .hero-topline { top: 82px; font-size: 9px; }
   .hero-topline > span:last-child { display: none; }
@@ -436,14 +432,10 @@
 .whatsapp-float:hover .whatsapp-label, .whatsapp-float:hover .whatsapp-arrow, .whatsapp-float:focus-visible .whatsapp-label, .whatsapp-float:focus-visible .whatsapp-arrow { opacity: 1; }
 @media (max-width: 760px) {
   .desktop-nav, .profile-link, .nav-cta { display: none; }
-  .mobile-menu { display: grid; place-items: center; width: 40px; height: 40px; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.28); border-radius: 50%; }
-  .mobile-nav { display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: #0b1f3b; padding: 10px 6% 22px; border-bottom: 1px solid var(--border); }
-  .mobile-nav a, .mobile-nav button { min-height: 48px; display: flex; justify-content: space-between; align-items: center; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--white); text-align: left; }
   .featured-work { grid-template-columns: 1fr; }
   .featured-project-copy > p:not(.eyebrow) { min-height: 0; }
 }
 @media (max-width: 650px) {
-  .mobile-nav { top: 64px; }
   .brand-logo { flex-basis: 60px; width: 60px; height: 30px; background-size: 150px 50px; background-position: -45px -1px; }
   .brand-logo::after { mask-size: 150px 50px; mask-position: -45px -1px; }
   .brand { font-size: 16px; }
@@ -617,3 +609,45 @@ MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
 @keyframes fallback-cloud-drift { from { transform: translate3d(-12px,8px,0) rotate(-4deg); } to { transform: translate3d(14px,-10px,0) rotate(5deg); } }
 @keyframes mobile-starfield { from { transform: translate3d(0,0,0) rotate(0); } to { transform: translate3d(-28px,-28px,0) rotate(5deg); } }
 @keyframes mobile-star-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(28px,-28px,0); } }
+
+/*
+From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/loud-puma-8
+MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
+*/
+.uiverse-nav-menu { display: none; position: relative; width: fit-content; font-size: 16px; line-height: 1.6; color: #f7fbff; }
+.uiverse-nav-link { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 24px; border: 0; border-radius: 16px; overflow: hidden; isolation: isolate; background: transparent; color: inherit; cursor: pointer; transition: all .48s cubic-bezier(.23,1,.32,1); }
+.uiverse-nav-link::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, #0d6efd, #22c55e); z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .48s cubic-bezier(.23,1,.32,1); }
+.uiverse-nav-link svg { width: 14px; height: 14px; fill: #f7fbff; transition: all .48s cubic-bezier(.23,1,.32,1); }
+.uiverse-nav-submenu { display: flex; flex-direction: column; align-items: center; position: absolute; top: 100%; right: 0; width: 220px; max-height: min(80svh, 500px); overflow-y: auto; border: 1px solid #315273; border-radius: 0 0 16px 16px; background: #0b1f3b; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: all .48s cubic-bezier(.23,1,.32,1); z-index: 1; pointer-events: none; }
+.uiverse-nav-submenu-link { display: block; width: 100%; min-height: 48px; padding: 12px 24px; position: relative; isolation: isolate; border: 0; background: transparent; color: #f7fbff; text-align: center; cursor: pointer; transition: all .48s cubic-bezier(.23,1,.32,1); }
+.uiverse-nav-submenu-link::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, #0d6efd, #22c55e); z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .48s cubic-bezier(.23,1,.32,1); }
+.uiverse-nav-submenu-link:hover::before, .uiverse-nav-submenu-link:focus-visible::before { transform: scaleX(1); transform-origin: right; }
+.uiverse-nav-submenu-link:hover, .uiverse-nav-submenu-link:focus-visible { color: #fff; }
+.uiverse-nav-menu.is-open .uiverse-nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; border-top-color: transparent; border-color: #22c55e; }
+.uiverse-nav-menu.is-open .uiverse-nav-link { color: #fff; border-radius: 16px 16px 0 0; }
+.uiverse-nav-menu.is-open .uiverse-nav-link::after { transform: scaleX(1); transform-origin: right; }
+.uiverse-nav-menu.is-open .uiverse-nav-link svg { fill: #fff; transform: rotate(-180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .uiverse-nav-menu:hover .uiverse-nav-submenu { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; border-top-color: transparent; border-color: #22c55e; }
+  .uiverse-nav-menu:hover .uiverse-nav-link { color: #fff; border-radius: 16px 16px 0 0; }
+  .uiverse-nav-menu:hover .uiverse-nav-link::after { transform: scaleX(1); transform-origin: right; }
+  .uiverse-nav-menu:hover .uiverse-nav-link svg { fill: #fff; transform: rotate(-180deg); }
+}
+@media (max-width: 760px) { .uiverse-nav-menu { display: flex; } }
+@media (max-width: 350px) { .uiverse-nav-link { padding-inline: 16px; } }
+
+/*
+From Uiverse.io by david-mohseni - https://uiverse.io/david-mohseni/brave-shrimp-86
+MIT License, Copyright (c) david-mohseni (David Mohseni)
+*/
+.uiverse-social-links { display: inline-flex; align-items: center; justify-content: center; width: fit-content; height: 100px; margin: 0; padding: 34px 0 0; list-style: none; }
+.uiverse-social-links li { list-style: none; }
+.uiverse-social-icon { position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; width: 50px; height: 50px; margin: 10px; border-radius: 50%; background: #fff; color: #07182d; font-size: 18px; box-shadow: 0 10px 10px rgba(0,0,0,.1); cursor: pointer; transition: all .2s cubic-bezier(.68,-.55,.265,1.55); }
+.uiverse-social-tooltip { position: absolute; top: 0; padding: 5px 8px; border-radius: 5px; background: #fff; color: #fff; font-size: 14px; box-shadow: 0 10px 10px rgba(0,0,0,.1); opacity: 0; pointer-events: none; transition: all .3s cubic-bezier(.68,-.55,.265,1.55); }
+.uiverse-social-tooltip::before { content: ''; position: absolute; width: 8px; height: 8px; bottom: -3px; left: 50%; background: inherit; transform: translateX(-50%) rotate(45deg); transition: all .3s cubic-bezier(.68,-.55,.265,1.55); }
+.uiverse-social-icon:hover .uiverse-social-tooltip, .uiverse-social-icon:focus-visible .uiverse-social-tooltip { top: -45px; opacity: 1; visibility: visible; }
+.uiverse-social-icon:hover .uiverse-social-tooltip, .uiverse-social-icon:focus-visible .uiverse-social-tooltip { text-shadow: 0 -1px 0 rgba(0,0,0,.1); }
+.uiverse-social-linkedin:hover, .uiverse-social-linkedin:focus-visible, .uiverse-social-linkedin:hover .uiverse-social-tooltip, .uiverse-social-linkedin:focus-visible .uiverse-social-tooltip { background: #0a66c2; color: #fff; }
+.uiverse-social-instagram:hover, .uiverse-social-instagram:focus-visible, .uiverse-social-instagram:hover .uiverse-social-tooltip, .uiverse-social-instagram:focus-visible .uiverse-social-tooltip { background: linear-gradient(135deg,#833ab4,#e4405f,#f77737); color: #fff; }
+.uiverse-social-whatsapp:hover, .uiverse-social-whatsapp:focus-visible, .uiverse-social-whatsapp:hover .uiverse-social-tooltip, .uiverse-social-whatsapp:focus-visible .uiverse-social-tooltip { background: #22c55e; color: #061323; }
+@media (max-width: 650px) { .uiverse-social-links { justify-content: flex-start; padding-top: 18px; height: 80px; } .uiverse-social-links li:first-child .uiverse-social-icon { margin-left: 0; } }
