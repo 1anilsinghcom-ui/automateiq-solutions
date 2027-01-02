@@ -359,7 +359,8 @@
 .brand-logo::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.12) 38%, rgba(255,255,255,.95) 49%, rgba(207,255,238,.55) 55%, transparent 73%); mask: url('/brand/aiq-official-lockup.png') -57px -1px / 190px 63px no-repeat; transform: translateX(-150%) skewX(-14deg); animation: logo-shine 3s ease-in-out infinite; }
 @keyframes logo-shine { 0%, 19% { transform: translateX(-150%) skewX(-14deg); opacity: 0; } 23% { opacity: 1; } 55% { transform: translateX(150%) skewX(-14deg); opacity: 1; } 60%, 100% { transform: translateX(150%) skewX(-14deg); opacity: 0; } }
 @keyframes logo-tilt { 0%, 16%, 65%, 100% { transform: perspective(280px) rotateY(0deg); } 39% { transform: perspective(280px) rotateY(-9deg); } 55% { transform: perspective(280px) rotateY(3deg); } }
-.site-header { background: rgba(6, 19, 35, .68); backdrop-filter: blur(14px); }
+.site-header { background: linear-gradient(115deg, rgba(35,105,166,.27), rgba(8,30,54,.22) 47%, rgba(28,112,88,.24)); border-bottom-color: rgba(204,244,255,.22); box-shadow: inset 0 1px rgba(255,255,255,.26), inset 0 -1px rgba(255,255,255,.09), 0 12px 32px rgba(1,14,32,.18); backdrop-filter: blur(18px) saturate(1.55); -webkit-backdrop-filter: blur(18px) saturate(1.55); }
+.site-header::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(165deg, rgba(255,255,255,.12), transparent 36%, rgba(255,255,255,.025) 72%, rgba(255,255,255,.07)); }
 .hero { background: radial-gradient(circle at 15% 74%, rgba(13,110,253,.12), transparent 35%), radial-gradient(circle at 86% 23%, rgba(34,197,94,.1), transparent 32%), #061323; }
 .hero::after { background: radial-gradient(ellipse 38% 46% at 50% 51%, rgba(6,19,35,.78), rgba(6,19,35,.33) 72%, transparent); }
 .hero-highlight { color: #4dde8b; background: linear-gradient(100deg, #45aeff 8%, #43e77d 83%); background-clip: text; -webkit-text-fill-color: transparent; }
@@ -652,3 +653,22 @@ MIT License, Copyright (c) david-mohseni (David Mohseni)
 .uiverse-social-instagram:hover, .uiverse-social-instagram:focus-visible, .uiverse-social-instagram.is-scroll-active, .uiverse-social-instagram:hover .uiverse-social-tooltip, .uiverse-social-instagram:focus-visible .uiverse-social-tooltip, .uiverse-social-instagram.is-scroll-active .uiverse-social-tooltip { background: linear-gradient(135deg,#833ab4,#e4405f,#f77737); color: #fff; }
 .uiverse-social-whatsapp:hover, .uiverse-social-whatsapp:focus-visible, .uiverse-social-whatsapp.is-scroll-active, .uiverse-social-whatsapp:hover .uiverse-social-tooltip, .uiverse-social-whatsapp:focus-visible .uiverse-social-tooltip, .uiverse-social-whatsapp.is-scroll-active .uiverse-social-tooltip { background: #22c55e; color: #061323; }
 @media (max-width: 650px) { .uiverse-social-links { right: 5px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 3px; } .uiverse-social-icon { width: 36px; height: 36px; margin: 3px; } .uiverse-social-icon svg { width: 19px; height: 19px; } .uiverse-social-tooltip { font-size: 11px; right: calc(100% + 8px); } }
+
+@media (max-width: 760px) {
+  .work-section { padding-top: 64px; padding-bottom: 72px; }
+  .work-section .section-heading { margin-bottom: 22px; }
+  .featured-work { gap: 16px; padding-top: 22px; }
+  .featured-project { border-radius: 18px; }
+  .featured-visual { height: clamp(180px, 52vw, 250px); }
+  .featured-visual-label { left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 5px 8px; font-size: 9px; }
+  .site-preview-frame { width: min(76%, 310px); }
+  .app-preview-screen { top: 22px; height: min(210px, 54vw); border-width: 3px; border-radius: 18px 18px 0 0; }
+  .featured-project-copy { padding: 18px 18px 20px; }
+  .featured-project-copy h3 { margin: 7px 0 8px; font-size: clamp(24px, 6vw, 31px); }
+  .featured-project-copy > p:not(.eyebrow) { min-height: 0; margin: 0; font-size: 12px; line-height: 1.5; }
+  .featured-tags { gap: 6px; margin: 14px 0 16px; }
+  .featured-tags span { padding: 4px 7px; font-size: 9px; }
+  .featured-links { gap: 12px; }
+  .featured-links a { font-size: 11px; }
+  .uiverse-work-card.mobile-motion-active { transform: scale(1.015); }
+}
