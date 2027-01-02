@@ -524,7 +524,8 @@ MIT License, Copyright (c) kamehame-ha, kamehame-ha (kameHame HA), Gaurav-WebDev
 From Uiverse.io by rubyreapergaming - https://uiverse.io/rubyreapergaming/breezy-rattlesnake-66
 MIT License, Copyright (c) StealthWorm (thierry), rubyreapergaming
 */
-.uiverse-star-button { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: center; width: 13rem; height: 3rem; overflow: hidden; border: double 4px transparent; border-radius: 5rem; background-image: linear-gradient(#161a25, #161a25), linear-gradient(137.48deg, #f5434f 10%, #631e29 45%, #000 67%, #161a25 87%); background-origin: border-box; background-clip: content-box, border-box; background-size: 300% 300%; backdrop-filter: blur(1rem); transition: transform .5s; animation: uiverse-gradient-301 5s ease infinite; font-family: 'Orbitron', sans-serif; text-decoration: none; }
+.uiverse-star-button { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: center; width: 13rem; height: 3rem; overflow: hidden; border: 1px solid transparent; border-radius: 5rem; background-image: linear-gradient(145deg, rgba(34,84,122,.48), rgba(5,23,43,.7) 58%, rgba(10,55,56,.52)), linear-gradient(120deg, #8bdaff, #0d6efd 35%, #36e592 72%, #b6ffdf); background-origin: border-box; background-clip: padding-box, border-box; background-size: 300% 300%; box-shadow: inset 0 2px 1px rgba(255,255,255,.28), inset 0 -4px 10px rgba(1,11,27,.4), 0 7px 16px rgba(0,11,26,.32), 0 0 14px rgba(36,183,205,.16); backdrop-filter: blur(1rem); -webkit-backdrop-filter: blur(1rem); transition: transform .5s; animation: uiverse-gradient-301 5s ease infinite; font-family: 'Orbitron', sans-serif; text-decoration: none; }
+.uiverse-star-button::before { content: ''; position: absolute; z-index: 1; inset: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,.08) 37%, rgba(221,255,248,.42) 48%, rgba(255,255,255,.08) 58%, transparent 75%); transform: translateX(-145%) skewX(-18deg); animation: uiverse-glass-shine 4s ease-in-out infinite; }
 .uiverse-star-button strong { position: relative; z-index: 2; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 3px; color: #fff; text-shadow: 0 0 4px #fff; white-space: nowrap; }
 .uiverse-star-container { position: absolute; z-index: 0; inset: 0; overflow: hidden; border-radius: 5rem; backdrop-filter: blur(1rem); transition: background-color .5s; }
 .uiverse-stars { position: relative; display: block; width: 200rem; height: 200rem; background: transparent; }
@@ -533,13 +534,14 @@ MIT License, Copyright (c) StealthWorm (thierry), rubyreapergaming
 .uiverse-stars::before { top: 0; left: -50%; width: 170%; height: 500%; opacity: .5; animation: uiverse-star-drift 60s linear infinite; }
 .uiverse-star-glow { position: absolute; z-index: 1; display: flex; width: 12rem; pointer-events: none; }
 .uiverse-star-circle { position: absolute; width: 30px; height: 30px; border-radius: 50%; filter: blur(2rem); }
-.uiverse-star-circle:nth-child(1) { background: rgba(245, 67, 79, .636); animation: uiverse-orbit 8s linear infinite; }
-.uiverse-star-circle:nth-child(2) { background: rgba(99, 30, 41, .704); animation: uiverse-orbit 10s linear infinite; }
-.uiverse-star-button:hover .uiverse-star-container { background-color: #161a25; }
+.uiverse-star-circle:nth-child(1) { background: rgba(13, 110, 253, .64); animation: uiverse-orbit 8s linear infinite; }
+.uiverse-star-circle:nth-child(2) { background: rgba(34, 197, 94, .66); animation: uiverse-orbit 10s linear infinite; }
+.uiverse-star-button:hover .uiverse-star-container { background-color: rgba(5, 28, 48, .48); }
 .uiverse-star-button:hover { transform: scale(1.1); }
 .uiverse-star-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.uiverse-star-button:active { border: double 4px #631e29; background-origin: border-box; background-clip: content-box, border-box; animation: none; }
-.uiverse-star-button:active .uiverse-star-circle { background: #631e29; }
+.uiverse-star-button:active { border-color: #36e592; background-origin: border-box; background-clip: padding-box, border-box; animation: none; }
+.uiverse-star-button:active .uiverse-star-circle { background: #36e592; }
+@keyframes uiverse-glass-shine { 0%, 15% { transform: translateX(-145%) skewX(-18deg); opacity: 0; } 22% { opacity: .85; } 48% { transform: translateX(145%) skewX(-18deg); opacity: .85; } 55%, 100% { transform: translateX(145%) skewX(-18deg); opacity: 0; } }
 @keyframes uiverse-orbit { from { transform: rotate(0deg) translateX(100px) rotate(0deg); } to { transform: rotate(360deg) translateX(100px) rotate(-360deg); } }
 @keyframes uiverse-star-drift { from { transform: translateY(0); } to { transform: translateY(-135rem); } }
 @keyframes uiverse-star-rotate { from { transform: rotate(360deg); } to { transform: rotate(0); } }
@@ -578,7 +580,7 @@ MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
   .service-row.mobile-motion-active { padding-left: 12px; padding-right: 12px; background: rgba(34,197,94,.08); }
   .uiverse-star-button { animation: uiverse-gradient-301 5s ease infinite, mobile-star-breathe 5s ease-in-out infinite; }
   .uiverse-star-button:active { animation: none; transform: scale(1.1); }
-  .uiverse-star-button:active .uiverse-star-container { background-color: #161a25; }
+  .uiverse-star-button:active .uiverse-star-container { background-color: rgba(5, 28, 48, .48); }
   .text-link:active, .featured-links a:active { color: #c9ffdc; }
   .whatsapp-float { width: 54px; height: 54px; padding: 0 14px; justify-content: flex-start; animation: mobile-whatsapp-reveal 8s ease-in-out infinite; }
   .whatsapp-float .whatsapp-label { display: flex; animation: mobile-whatsapp-label 8s ease-in-out infinite; }
