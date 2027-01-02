@@ -151,14 +151,13 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
 
   useEffect(() => {
     const mobile = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 760px)')
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const targets = document.querySelectorAll<HTMLElement>('.uiverse-work-card, .founder-magic-card, .project-card, .service-row')
     let observer: IntersectionObserver | null = null
 
     const updateMotion = () => {
       observer?.disconnect()
       targets.forEach((target) => target.classList.remove('mobile-motion-active'))
-      if (!mobile.matches || reducedMotion.matches) return
+      if (!mobile.matches) return
 
       observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => entry.target.classList.toggle('mobile-motion-active', entry.isIntersecting))
@@ -168,10 +167,8 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
 
     updateMotion()
     mobile.addEventListener('change', updateMotion)
-    reducedMotion.addEventListener('change', updateMotion)
     return () => {
       mobile.removeEventListener('change', updateMotion)
-      reducedMotion.removeEventListener('change', updateMotion)
       observer?.disconnect()
       targets.forEach((target) => target.classList.remove('mobile-motion-active'))
     }
@@ -191,6 +188,7 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
       </header>
 
       <section className="hero" id="home">
+        <div className="wave-fallback" aria-hidden="true"><span className="wave-fallback-ring wave-fallback-ring-one" /><span className="wave-fallback-ring wave-fallback-ring-two" /><span className="wave-fallback-cloud" /></div>
         <WaveField />
         <div className="hero-topline"><span><span className="status-dot" /> Independent digital product studio</span><span>Based in India · Working worldwide</span></div>
         <div className="hero-copy">

@@ -9,7 +9,7 @@ export function WaveField() {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d', { alpha: true })
     if (!canvas || !context) return
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce) and (min-width: 761px)').matches
     let width = 0
     let height = 0
     let frame = 0
