@@ -271,7 +271,6 @@ export function PortfolioPage({ projects }: { projects: Project[] }) {
 
       <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-logo" aria-hidden="true" /><span>Automate<span className="brand-accent">IQ</span></span></a><span>Automate Smarter. Grow Faster.</span><div><a href="mailto:automateiq.com@gmail.com">Email</a><a href="https://instagram.com/the_automateiq" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/anil-singh-228855160/" target="_blank" rel="noopener noreferrer">LinkedIn</a><button onClick={() => setProfileOpen(true)}>Founder profile</button><a href="#home">Back to top ↑</a></div><small>© {new Date().getFullYear()} AutomateIQ Solutions</small></footer>
       <SocialLinks menuOpen={mobileOpen} />
-      <a href={whatsappUrl} className="floating-contact whatsapp-float" aria-label="Chat on WhatsApp at +91 8787018961" target="_blank" rel="noopener noreferrer"><span className="whatsapp-icon"><MessageCircle size={25} strokeWidth={2.3} /></span><span className="whatsapp-label">WhatsApp<small>+91 8787018961</small></span><ArrowUpRight className="whatsapp-arrow" size={16} /></a>
       <ProfilePanel open={profileOpen} onClose={() => setProfileOpen(false)} />
     </main>
   )
